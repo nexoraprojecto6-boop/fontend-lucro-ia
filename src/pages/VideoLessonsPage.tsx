@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router-dom'
 //
 // Edita esta lista para adicionar/remover aulas. O "videoId" é a
 // parte do link do YouTube depois de "v=" — por exemplo, no link
-// https://www.youtube.com/watch?v=dQw4w9WgXcQ
-// o videoId é: dQw4w9WgXcQ
+// https://www.youtube.com
+// o videoId é: 
 //
 // Os vídeos ficam embutidos via <iframe> do YouTube (embed oficial),
 // por isso o utilizador assiste sem sair da app.
@@ -23,19 +23,19 @@ const LESSONS: Lesson[] = [
     id: '1',
     title: 'Introdução à plataforma NEXORA',
     description: 'Como configurar a tua primeira estratégia.',
-    videoId: 'dQw4w9WgXcQ', // ← troca por um videoId real
+    videoId: '', // ← troca por um videoId real
   },
   {
     id: '2',
     title: 'Estratégia Martingale — como funciona',
     description: 'Entenda a lógica de recuperação e os riscos envolvidos.',
-    videoId: 'dQw4w9WgXcQ', // ← troca por um videoId real
+    videoId: '', // ← troca por um videoId real
   },
   {
     id: '3',
     title: 'Estratégia Scalper — trades rápidos',
     description: 'Como configurar parâmetros para operações de curta duração.',
-    videoId: 'dQw4w9WgXcQ', // ← troca por um videoId real
+    videoId: '', // ← troca por um videoId real
   },
 ]
 
