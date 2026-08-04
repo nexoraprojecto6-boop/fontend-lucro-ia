@@ -5,7 +5,7 @@ import { useLoader } from '../context/LoaderContext'
 import { api } from '../lib/api'
 import { isSoundEnabled, setSoundEnabled, playGainSound } from '../lib/sound'
 
-const WHATSAPP = '976289984'
+const WHATSAPP = 'https://whatsapp.com/channel/0029Vb25E43JJhzdNtwC3r1C'
 
 // ============================================================
 // Contagem de "online" SIMULADA (não vem do backend).
