@@ -6,6 +6,7 @@ import { api } from '../lib/api'
 import { isSoundEnabled, setSoundEnabled, playGainSound } from '../lib/sound'
 
 const WHATSAPP = 'https://whatsapp.com/channel/0029Vb25E43JJhzdNtwC3r1C'
+const WHATSAPP_SUPORTE = 'https://wa.me/244976289984'
 
 // ============================================================
 // Contagem de "online" SIMULADA (não vem do backend).
@@ -174,19 +175,6 @@ export default function MenuPage() {
   const handleLogout = async () => { show('A sair...'); await logout() }
   const goToAdmin = () => { show('A carregar painel admin...'); navigate('/admin') }
 
-  // ── Navegação com loader curto e rápido ─────────────────────
-  // Usado tanto aqui (botão "Aprende a Operar") quanto no
-  // ControlsSection (botão "Vídeo Aula") — ambos abrem a MESMA
-  // rota /aprender-a-operar. O loader aparece e já é fechado logo
-  // a seguir (sem await, sem delay artificial), só para dar um
-  // feedback visual instantâneo de que algo aconteceu, sem
-  // travar a navegação.
-  const goToAprenderAOperar = () => {
-    show('A abrir aula...')
-    navigate('/aprender-a-operar')
-    complete('Pronto!')
-  }
-
   if (isLoading) return null
 
   return (
@@ -259,11 +247,13 @@ export default function MenuPage() {
             href={`https://hub.deriv.com/tradershub/signup?t=hCp-xUFsKsktJe5FDKcTD2Nd7ZgqdRLk&utm_campaign=NEXORA&utm_medium=affiliate&utm_source=hCp-xUFsKsktJe5FDKcTD2Nd7ZgqdRLk`}
             external icon={<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" /></svg>}
             label="CADASTRO NA CORRETORA" color="var(--red-hi)" />
-          <MenuItem onClick={goToAprenderAOperar}
-            icon={<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l6.16-3.422A12.083 12.083 0 0119 15.5V19a1 1 0 01-1 1H6a1 1 0 01-1-1v-3.5a12.083 12.083 0 011.84-4.922L12 14z" /></svg>}
-            label="APRENDE A OPERAR" color="#f5a623" />
+
           <MenuItem
-            href={`https://wa.me/${WHATSAPP}?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Mentoria%20VIP`}
+            href={WHATSAPP}
+            external icon={<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-2.13a4 4 0 10-4-4 4 4 0 004 4zm6 0a4 4 0 10-4-4" /></svg>}
+            label="COMUNIDADE" color="var(--blue-hi)" />
+          <MenuItem
+            href={WHATSAPP}
             external icon={<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>}
             label="MENTORIA VIP WHATSAPP" color="var(--green)" />
         </div>
@@ -344,6 +334,14 @@ export default function MenuPage() {
               <pre style={{ color: 'var(--text-dim)', fontSize: 11, lineHeight: 1.7, whiteSpace: 'pre-wrap', fontFamily: 'var(--font-body)' }}>{TERMOS}</pre>
             </div>
           )}
+        </div>
+
+        {/* Suporte Deriv Plataforma */}
+        <div className="card" style={{ marginBottom: 12, padding: 8 }}>
+          <MenuItem
+            href={WHATSAPP_SUPORTE}
+            external icon={<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636a9 9 0 010 12.728m-3.536-3.536a4 4 0 000-5.656M12 12a3 3 0 100-6 3 3 0 000 6zm-6 8c0-2.21 2.686-4 6-4s6 1.79 6 4" /></svg>}
+            label="SUPORTE DERIV PLATAFORMA" color="var(--blue-hi)" />
         </div>
 
         {/* Logout */}
