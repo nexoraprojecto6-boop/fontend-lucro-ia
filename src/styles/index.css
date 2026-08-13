@@ -1,20 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap');
 
 /* ============================================================
-   LUCRO IA — Design Tokens (paleta Bertoni)
-   Base azul-marinho quase-preto + azul-roxo como cor primária
-   de acção, vermelho reservado para risco/stop/perda, branco
-   para texto e contraste máximo.
+   MASTER IA — Design Tokens (paleta Bertoni · Black Glass)
+   Base preto-vidro profundo + azul-roxo como cor primária de
+   acção, vermelho reservado para risco/stop/perda, branco para
+   texto e contraste máximo. Superfícies em glassmorphism sobre
+   um fundo com "rede neural" sutil, para transmitir tecnologia
+   e confiança.
    ============================================================ */
 
 :root {
-  /* Base — fundo totalmente escuro (quase preto) */
-  --bg:            #060708;
-  --bg-elevated:   #0b0d10;
-  --bg-card:       #0e1013;
-  --bg-card-hi:    #14171b;
-  --border:        #1f2226;
-  --border-hi:     #2a2e34;
+  /* Base — preto-vidro, mais profundo que antes */
+  --bg:            #020304;
+  --bg-elevated:   #060709;
+  --bg-card:       #0a0c10;
+  --bg-card-hi:    #10131a;
+  --border:        #20242b;
+  --border-hi:     #2e3440;
 
   /* Azul-roxo — acção primária, links, foco (inspirado em --color3/--color4 do Bertoni) */
   --blue:          #5862BF;
@@ -36,6 +38,14 @@
   --text:          #eef1f8;
   --text-dim:      #C0C1C6;
   --text-faint:    #7f8aa8;
+
+  /* Glass — vidro escuro usado em cards, headers e sheets */
+  --glass-bg:        rgba(14, 17, 23, 0.55);
+  --glass-bg-hi:      rgba(20, 24, 32, 0.65);
+  --glass-border:    rgba(255, 255, 255, 0.08);
+  --glass-border-hi: rgba(118, 131, 255, 0.28);
+  --glass-blur:      22px;
+  --glass-shadow:    0 20px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
   /* Tipografia */
   --font-display:  'Rajdhani', system-ui, sans-serif;
@@ -67,8 +77,18 @@ body {
   overflow-x: hidden;
 }
 
-/* Fundo com leve textura radial — dá profundidade sem ruído.
-   Tons de azul-roxo (Bertoni --color3) em vez do azul puro anterior. */
+/* ============================================================
+   FUNDO "IA EM VIDRO" — camada fixa, atrás de tudo (#root fica
+   em z-index 1). Combina:
+   1) um véu radial azul/vermelho bem discreto (identidade Bertoni)
+   2) uma "rede neural" desenhada só com gradientes/CSS — pontos
+      (neurónios) ligados por linhas finas, com brilho e deriva
+      lenta — sem precisar de nenhuma imagem externa
+   3) uma grelha muito ténue para dar profundidade técnica
+   Tudo por trás de um leve blur para parecer visto "através do
+   vidro" das superfícies glass acima dele.
+   ============================================================ */
+
 body::before {
   content: '';
   position: fixed;
@@ -76,8 +96,43 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 15% -10%, rgba(118, 131, 255, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 100% 10%, rgba(233, 32, 63, 0.04) 0%, transparent 40%);
+    radial-gradient(circle at 15% -10%, rgba(118, 131, 255, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 100% 8%, rgba(233, 32, 63, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 50% 110%, rgba(118, 131, 255, 0.10) 0%, transparent 50%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  filter: blur(0.4px);
+  background-image:
+    /* "neurónios" — pontos de brilho em posições variadas */
+    radial-gradient(circle at 12% 20%, rgba(118,131,255,0.9) 0px, rgba(118,131,255,0.9) 1.6px, transparent 1.7px),
+    radial-gradient(circle at 32% 62%, rgba(255,255,255,0.7) 0px, rgba(255,255,255,0.7) 1.4px, transparent 1.5px),
+    radial-gradient(circle at 58% 18%, rgba(118,131,255,0.8) 0px, rgba(118,131,255,0.8) 1.8px, transparent 1.9px),
+    radial-gradient(circle at 78% 46%, rgba(233,32,63,0.65) 0px, rgba(233,32,63,0.65) 1.5px, transparent 1.6px),
+    radial-gradient(circle at 88% 80%, rgba(118,131,255,0.75) 0px, rgba(118,131,255,0.75) 1.6px, transparent 1.7px),
+    radial-gradient(circle at 22% 85%, rgba(255,255,255,0.6) 0px, rgba(255,255,255,0.6) 1.3px, transparent 1.4px),
+    radial-gradient(circle at 48% 40%, rgba(118,131,255,0.6) 0px, rgba(118,131,255,0.6) 1.3px, transparent 1.4px),
+    /* "sinapses" — linhas finas conectando regiões, em diagonal */
+    repeating-linear-gradient(115deg, rgba(118,131,255,0.05) 0px, rgba(118,131,255,0.05) 1px, transparent 1px, transparent 90px),
+    repeating-linear-gradient(25deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 130px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: neural-drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes neural-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-1.2%, 1%, 0) scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
 }
 
 #root {
@@ -160,18 +215,25 @@ a {
 }
 
 .btn-ghost {
-  background: var(--bg-card-hi);
-  border: 1px solid var(--border-hi);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border: 1px solid var(--glass-border);
   color: var(--text);
   border-radius: var(--radius-md);
   transition: background 0.15s ease, border-color 0.15s ease;
 }
-.btn-ghost:hover { background: var(--border); border-color: var(--blue-hi); }
+.btn-ghost:hover { background: var(--glass-bg-hi); border-color: var(--glass-border-hi); }
 
+/* ── Card padrão agora é "vidro escuro" — deixa a rede neural do
+   fundo aparecer, desfocada, por trás de cada superfície ── */
 .card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
 }
 
 .logo-text {
@@ -241,7 +303,7 @@ a {
   gap: 12px;
   padding: 16px 18px;
   border-radius: 0;
-  background: linear-gradient(135deg, rgba(88,98,191,0.45), rgba(6,7,8,0.5));
+  background: linear-gradient(135deg, rgba(88,98,191,0.45), rgba(2,3,4,0.55));
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255,255,255,0.08);
@@ -265,7 +327,7 @@ a {
   position: fixed;
   inset: 0;
   z-index: 600;
-  background: rgba(0,10,20,0.5);
+  background: rgba(0,3,6,0.6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -281,7 +343,7 @@ a {
   max-width: 420px;
   max-height: 72vh;
   border-radius: 22px;
-  background: linear-gradient(160deg, rgba(88,98,191,0.4), rgba(4,27,51,0.6));
+  background: linear-gradient(160deg, rgba(88,98,191,0.38), rgba(2,3,4,0.7));
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.10);
