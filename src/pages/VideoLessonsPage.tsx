@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 // ============================================================
-// lucro ia — Vídeo-aulas das estratégias
+// master ia — Vídeo-aulas das estratégias
 //
 // Edita esta lista para adicionar/remover aulas. O "videoId" é a
 // parte do link do YouTube depois de "v=" — por exemplo, no link
