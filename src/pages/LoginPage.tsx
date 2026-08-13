@@ -103,13 +103,13 @@ export default function LoginPage() {
       <div className="card fade-in" style={cardStyle}>
         <div style={{ textAlign: 'center' }}>
           {/* Espaço reservado para o logo em PNG (sem fundo) — troca o src abaixo
-              pelo ficheiro do teu logo. O tamanho acompanha o texto "LUCRO IA". */}
+              pelo ficheiro do teu logo. O tamanho acompanha o texto "MASTER IA". */}
           <img
             src={logo}
-            alt="Lucro IA"
+            alt="Master IA"
             style={{ height: 56, width: 'auto', marginBottom: 10, objectFit: 'contain' }}
           />
-          <h1 className="logo-text" style={{ fontSize: 30, marginBottom: 4, fontWeight: 700, letterSpacing: 0.5 }}>LUCRO IA</h1>
+          <h1 className="logo-text" style={{ fontSize: 30, marginBottom: 4, fontWeight: 700, letterSpacing: 0.5 }}>MASTER IA</h1>
         </div>
 
         <form onSubmit={handleSubmit} style={{ marginTop: 26 }}>
@@ -157,7 +157,7 @@ export default function LoginPage() {
         </div>
 
         <div style={{ marginTop: 30, textAlign: 'center' }}>
-          <p style={{ color: 'var(--text-faint)', fontSize: 11 }}>© 2026 Lucro IA</p>
+          <p style={{ color: 'var(--text-faint)', fontSize: 11 }}>© 2026 Master IA</p>
         </div>
       </div>
     </div>
@@ -171,12 +171,12 @@ function GlassChartBackground() {
   return (
     <>
       <style>{`
-        @keyframes lucroia-drift {
+        @keyframes masteria-drift {
           0%   { transform: translate3d(0, 0, 0) scale(1); }
           50%  { transform: translate3d(-1.5%, 1%, 0) scale(1.03); }
           100% { transform: translate3d(0, 0, 0) scale(1); }
         }
-        @keyframes lucroia-sheen {
+        @keyframes masteria-sheen {
           0%   { opacity: 0.35; }
           50%  { opacity: 0.6; }
           100% { opacity: 0.35; }
@@ -197,17 +197,17 @@ function GlassChartBackground() {
         style={{
           position: 'fixed', inset: 0, width: '100%', height: '100%',
           filter: 'blur(22px)', opacity: 0.5, zIndex: 0,
-          animation: 'lucroia-drift 22s ease-in-out infinite',
+          animation: 'masteria-drift 22s ease-in-out infinite',
         }}
       >
         <defs>
-          <linearGradient id="lucroiaLine" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id="masteriaLine" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="rgba(24,87,255,0)" />
             <stop offset="45%" stopColor="rgba(24,87,255,0.55)" />
             <stop offset="70%" stopColor="rgba(233,32,63,0.4)" />
             <stop offset="100%" stopColor="rgba(24,87,255,0)" />
           </linearGradient>
-          <linearGradient id="lucroiaFill" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="masteriaFill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="rgba(24,87,255,0.18)" />
             <stop offset="100%" stopColor="rgba(24,87,255,0)" />
           </linearGradient>
@@ -215,11 +215,11 @@ function GlassChartBackground() {
 
         <path
           d="M0,520 L60,500 L120,540 L180,470 L240,510 L300,430 L360,460 L420,380 L480,420 L540,340 L600,390 L660,300 L720,350 L780,260 L840,300 L900,230 L960,270 L1020,200 L1080,240 L1140,180 L1200,220"
-          fill="none" stroke="url(#lucroiaLine)" strokeWidth="3"
+          fill="none" stroke="url(#masteriaLine)" strokeWidth="3"
         />
         <path
           d="M0,520 L60,500 L120,540 L180,470 L240,510 L300,430 L360,460 L420,380 L480,420 L540,340 L600,390 L660,300 L720,350 L780,260 L840,300 L900,230 L960,270 L1020,200 L1080,240 L1140,180 L1200,220 L1200,800 L0,800 Z"
-          fill="url(#lucroiaFill)"
+          fill="url(#masteriaFill)"
         />
       </svg>
 
@@ -228,7 +228,7 @@ function GlassChartBackground() {
         position: 'fixed', inset: 0, zIndex: 1,
         background: 'radial-gradient(circle at 50% 20%, rgba(255,255,255,0.05), transparent 60%)',
         backdropFilter: 'blur(0.5px)',
-        animation: 'lucroia-sheen 8s ease-in-out infinite',
+        animation: 'masteria-sheen 8s ease-in-out infinite',
         pointerEvents: 'none',
       }} />
     </>
