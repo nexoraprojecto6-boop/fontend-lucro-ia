@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useTrading } from '../context/TradingContext'
 import { useBots } from '../context/BotsContext'
+import { currencySymbol } from '../lib/currency'
 
 // Cores exactas da imagem de referência — painel Saldo quase preto,
 // painel Lucro/Prejuízo cinza mais claro, faixa Operações preta pura.
@@ -22,6 +23,10 @@ export function BalanceCard() {
     }
   }, [sessionBots])
   const isProfit = netPnL >= 0
+  // CORRIGIDO: antes '$' fixo — agora reflete a moeda real da conta
+  // (USD, EUR, ou qualquer outra suportada pela Deriv), vinda do
+  // TradingContext (que por sua vez recebe do evento 'balance' do WS).
+  const symbol = currencySymbol(currency)
 
   return (
     <div className="card" style={{ position: 'relative', overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.3)' }}>
@@ -45,7 +50,7 @@ export function BalanceCard() {
         <div style={{ flex: 1, padding: '16px 18px', background: BG_SALDO, minWidth: 0 }}>
           <p style={{ color: COLOR_LABEL, fontSize: 15, fontWeight: 600, marginBottom: 8 }}>Saldo</p>
           <p className="tabular" style={{ fontFamily: 'var(--font-rounded)', color: '#ffffff', fontSize: 'clamp(19px, 5.2vw, 25px)', fontWeight: 800, letterSpacing: '-0.01em' }}>
-            $ {balance.toFixed(2)}{' '}
+            {symbol} {balance.toFixed(2)}{' '}
             <span style={{ fontSize: '0.55em', fontWeight: 700, color: '#c2c2c8' }}>{currency}</span>
           </p>
         </div>
@@ -54,7 +59,7 @@ export function BalanceCard() {
         <div style={{ flex: 1, padding: '16px 18px', background: BG_LUCRO, minWidth: 0 }}>
           <p style={{ color: COLOR_LABEL, fontSize: 15, fontWeight: 600, marginBottom: 8 }}>Lucro/Prejuízo</p>
           <p className="tabular" style={{ fontFamily: 'var(--font-rounded)', fontSize: 'clamp(19px, 5.2vw, 25px)', fontWeight: 800, letterSpacing: '-0.01em' }}>
-            <span style={{ color: '#ffffff' }}>$</span>{' '}
+            <span style={{ color: '#ffffff' }}>{symbol}</span>{' '}
             <span style={{ color: isProfit ? COLOR_GREEN : 'var(--red-hi)' }}>
               {netPnL < 0 ? '-' : ''}{Math.abs(netPnL).toFixed(2)}
             </span>
