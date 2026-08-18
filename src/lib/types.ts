@@ -171,15 +171,23 @@ const DURATION_UNIT_OPTIONS = [
   { value: 's', label: 'Segundos' },
 ]
 
+// CORRIGIDO (suporte multi-moeda): os labels tinham "(USD)" fixo,
+// mas o valor apostado/perdido/ganho passa a ser sempre na moeda
+// real da conta ligada (pode ser EUR ou outra). Os labels deixam
+// de assumir uma moeda específica — o valor exato, com o símbolo
+// certo, aparece nos componentes que já leem `currency` do
+// TradingContext (ex: BalanceCard). Mín. de $0.35 na descrição
+// também foi generalizado, já que o piso mínimo em EUR (ou noutra
+// moeda) pode ser outro valor devolvido pela Deriv.
 function buildCommonFields(): StrategyFieldDef[] {
   return [
     { key: 'symbol', label: 'Símbolo', type: 'select', defaultValue: '1HZ100V', group: 'Contrato', options: SYMBOL_OPTIONS },
     { key: 'contractType', label: 'Tipo de Contrato', type: 'select', defaultValue: 'CALL', group: 'Contrato', options: CALL_PUT_OPTIONS },
     { key: 'duration', label: 'Duração', type: 'number', defaultValue: 5, min: 1, max: 60, step: 1, group: 'Contrato', description: 'Ticks: 1–10 recomendado. Segundos: 15–60.' },
     { key: 'durationUnit', label: 'Unidade', type: 'select', defaultValue: 'ticks', group: 'Contrato', options: DURATION_UNIT_OPTIONS },
-    { key: 'initialStake', label: 'Stake Inicial (USD)', type: 'number', defaultValue: 1, min: 0.35, step: 0.01, group: 'Risco', description: 'Valor apostado no primeiro contrato (mín. $0.35)' },
-    { key: 'maxLoss', label: 'Perda Máxima (USD)', type: 'number', defaultValue: 20, min: 1, step: 0.5, group: 'Risco', description: 'Para o bot quando a perda acumulada atingir este valor' },
-    { key: 'maxProfit', label: 'Take Profit (USD)', type: 'number', defaultValue: 50, min: 1, step: 0.5, group: 'Risco', description: 'Para o bot quando o lucro acumulado atingir este valor' },
+    { key: 'initialStake', label: 'Stake Inicial', type: 'number', defaultValue: 1, min: 0.35, step: 0.01, group: 'Risco', description: 'Valor apostado no primeiro contrato, na moeda da tua conta (mín. aprox. 0.35)' },
+    { key: 'maxLoss', label: 'Perda Máxima', type: 'number', defaultValue: 20, min: 1, step: 0.5, group: 'Risco', description: 'Para o bot quando a perda acumulada atingir este valor, na moeda da tua conta' },
+    { key: 'maxProfit', label: 'Take Profit', type: 'number', defaultValue: 50, min: 1, step: 0.5, group: 'Risco', description: 'Para o bot quando o lucro acumulado atingir este valor, na moeda da tua conta' },
     { key: 'maxTrades', label: 'Máx. Trades (0 = ilimitado)', type: 'number', defaultValue: 0, min: 0, step: 1, group: 'Risco' },
   ]
 }
@@ -191,12 +199,12 @@ export function getCommonConfigFields(_strategy: BotStrategyType): StrategyField
 export const STRATEGY_PARAMS_FIELDS: Record<BotStrategyType, StrategyFieldDef[]> = {
   martingale: [
     { key: 'multiplier', label: 'Multiplicador', type: 'number', defaultValue: 2, min: 1.1, step: 0.1, group: 'Martingale', description: 'Fator de multiplicação do stake após perda' },
-    { key: 'maxStake', label: 'Stake Máximo (USD)', type: 'number', defaultValue: 64, min: 1, step: 1, group: 'Martingale', description: 'Teto do stake para evitar apostas explosivas' },
+    { key: 'maxStake', label: 'Stake Máximo', type: 'number', defaultValue: 64, min: 1, step: 1, group: 'Martingale', description: 'Teto do stake para evitar apostas explosivas, na moeda da tua conta' },
     { key: 'resetOnWin', label: 'Modo Anti-Martingale', type: 'toggle', defaultValue: false, group: 'Martingale' },
   ],
   anti_martingale: [
     { key: 'multiplier', label: 'Multiplicador', type: 'number', defaultValue: 2, min: 1.1, step: 0.1, group: 'Anti-Martingale' },
-    { key: 'maxStake', label: 'Stake Máximo (USD)', type: 'number', defaultValue: 64, min: 1, step: 1, group: 'Anti-Martingale' },
+    { key: 'maxStake', label: 'Stake Máximo', type: 'number', defaultValue: 64, min: 1, step: 1, group: 'Anti-Martingale' },
     { key: 'resetOnWin', label: 'Modo Anti-Martingale', type: 'toggle', defaultValue: true, group: 'Anti-Martingale' },
   ],
   scalping: [
