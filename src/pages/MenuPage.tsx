@@ -6,7 +6,7 @@ import { api } from '../lib/api'
 import { isSoundEnabled, setSoundEnabled, playGainSound } from '../lib/sound'
 
 const WHATSAPP = 'https://whatsapp.com/channel/0029Vb25E43JJhzdNtwC3r1C'
-const WHATSAPP_SUPORTE = 'https://wa.me/244976289984'
+const WHATSAPP_SUPORTE = 'https://wa.me/244955485437'
 
 // ============================================================
 // Contagem de "online" SIMULADA (não vem do backend).
@@ -244,7 +244,7 @@ export default function MenuPage() {
             icon={<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2" /><circle cx="12" cy="5" r="2" /><line x1="12" y1="7" x2="12" y2="11" /></svg>}
             label="OPERAR COM ROBÔS" color="var(--green)" />
           <MenuItem
-            href={`https://hub.deriv.com/tradershub/signup?t=hCp-xUFsKsktJe5FDKcTD2Nd7ZgqdRLk&utm_campaign=NEXORA&utm_medium=affiliate&utm_source=hCp-xUFsKsktJe5FDKcTD2Nd7ZgqdRLk`}
+            href={`https://t.deriv.link?t=JL7F3GGUMCBC`}
             external icon={<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" /></svg>}
             label="CADASTRO NA CORRETORA" color="var(--red-hi)" />
 
