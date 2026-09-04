@@ -27,6 +27,26 @@ const LESSONS: Lesson[] = [
     title: 'Vórtice e Anti-Martingale',
     videoId: '1mhs64hSpPs',
   },
+  {
+    id: '3',
+    title: 'Como depositar com a Binance',
+    videoId: 'uoPY6fj5cLc',
+  },
+  {
+    id: '4',
+    title: 'Como sacar o seu dinheiro com a Binance',
+    videoId: '4ctignWLBS8',
+  },
+  {
+    id: '5',
+    title: 'Como depositar com a Airtm',
+    videoId: 'czDuClmPIrM',
+  },
+  {
+    id: '6',
+    title: 'Como sacar o seu dinheiro com a Airtm',
+    videoId: 'WeyziBQj5rY',
+  },
 ]
 export default function VideoLessonsPage() {
   const navigate = useNavigate()
