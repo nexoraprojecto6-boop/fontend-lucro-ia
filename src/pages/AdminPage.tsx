@@ -8,6 +8,19 @@ import type { AdminNotification } from '../lib/types'
 
 type CommissionFilterMode = 'mes' | 'intervalo'
 
+// Divisão da comissão: 35% para o Kelvin, o resto (65%) para o Edson.
+// Calculada aqui a partir do total, por isso não depende do que o backend
+// devolve em `commission_split`.
+const KELVIN_PCT = 35
+const EDSON_PCT = 100 - KELVIN_PCT
+
+function splitCommission(total: number): { kelvin: number; edson: number } {
+  // Arredonda o Kelvin ao cêntimo e dá o resto ao Edson, para a soma bater sempre certo.
+  const kelvin = Math.round(total * KELVIN_PCT) / 100
+  const edson = Math.round((total - kelvin) * 100) / 100
+  return { kelvin, edson }
+}
+
 const MONTH_NAMES = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
   'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
@@ -144,6 +157,12 @@ export default function AdminPage() {
   }, [todayDate])
 
   const isAdmin = localUser?.role === 'admin'
+
+  // Divisão 35/65 calculada a partir do total do período
+  const split = useMemo(
+    () => (markup ? splitCommission(markup.total_app_markup_usd) : null),
+    [markup],
+  )
 
   useEffect(() => {
     if (!localUser) return // ainda a carregar sessão local
@@ -357,7 +376,7 @@ export default function AdminPage() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
               <div>
                 <p style={{ color: 'var(--white)', fontWeight: 700, fontSize: 15 }}>Relatório de Comissão</p>
-                <p style={{ color: 'var(--text-faint)', fontSize: 12, marginTop: 2 }}>Markup da app na Deriv, dividido entre Kelvin e a plataforma</p>
+                <p style={{ color: 'var(--text-faint)', fontSize: 12, marginTop: 2 }}>Markup da app na Deriv, dividido entre Kelvin e Edson</p>
               </div>
 
               {/* Alternar Mês / Intervalo */}
@@ -436,19 +455,17 @@ export default function AdminPage() {
             )}
 
             {/* Dados */}
-            {!markupError && markup && (
+            {!markupError && markup && split && (
               <>
                 <p style={{ color: 'var(--text-faint)', fontSize: 12, marginBottom: 14, textTransform: 'capitalize' }}>
                   Período: {formatPeriod(markup.date_from, markup.date_to)}
                 </p>
 
-                {/* CORREÇÃO: o backend já filtra o breakdown da Deriv
-                    para devolver só os totais desta app (Lucro IA) —
-                    não existe um campo `breakdown` na resposta. Quando
-                    a app não teve nenhum movimento no período,
-                    `app_found` vem a false e os totais vêm a 0; nesse
-                    caso mostra-se um aviso em vez de números vazios
-                    sem contexto. */}
+                {/* O backend já filtra o breakdown da Deriv para devolver
+                    só os totais desta app. Quando a app não teve nenhum
+                    movimento no período, `app_found` vem a false e os
+                    totais vêm a 0; nesse caso mostra-se um aviso em vez
+                    de números vazios sem contexto. */}
                 {markup.app_found === false && (
                   <p style={{ color: 'var(--text-faint)', fontSize: 12.5, marginBottom: 14 }}>
                     Sem registo de comissão para esta app no período selecionado.
@@ -459,7 +476,7 @@ export default function AdminPage() {
                 <div style={{ display: 'flex', gap: 10, marginBottom: 14, flexWrap: 'wrap' }}>
                   <div className="card" style={{ flex: '1 1 200px', padding: '16px 18px', background: 'var(--bg-card-hi)' }}>
                     <p style={{ color: 'var(--text-faint)', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
-                      Comissão total ({markup.commission_split.kelvin_pct}/{markup.commission_split.platform_pct})
+                      Comissão total ({KELVIN_PCT}/{EDSON_PCT})
                     </p>
                     <p className="tabular" style={{ color: 'var(--white)', fontSize: 26, fontWeight: 700 }}>
                       {formatUsd(markup.total_app_markup_usd)}
@@ -467,18 +484,18 @@ export default function AdminPage() {
                   </div>
                   <div className="card" style={{ flex: '1 1 150px', padding: '16px 18px' }}>
                     <p style={{ color: 'var(--text-faint)', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
-                      Kelvin ({markup.commission_split.kelvin_pct}%)
+                      Kelvin ({KELVIN_PCT}%)
                     </p>
                     <p className="tabular" style={{ color: 'var(--blue-hi)', fontSize: 20, fontWeight: 700 }}>
-                      {formatUsd(markup.commission_split.kelvin)}
+                      {formatUsd(split.kelvin)}
                     </p>
                   </div>
                   <div className="card" style={{ flex: '1 1 150px', padding: '16px 18px' }}>
                     <p style={{ color: 'var(--text-faint)', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
-                      Plataforma ({markup.commission_split.platform_pct}%)
+                      Edson ({EDSON_PCT}%)
                     </p>
                     <p className="tabular" style={{ color: 'var(--green)', fontSize: 20, fontWeight: 700 }}>
-                      {formatUsd(markup.commission_split.platform)}
+                      {formatUsd(split.edson)}
                     </p>
                   </div>
                 </div>
