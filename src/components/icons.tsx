@@ -1,4 +1,4 @@
-// Ícones próprios NEXORA: grelha 24, traço 1.5, cantos vivos. Vetoriais (nítidos em qualquer ecrã).
+// Ícones próprios MASTER AI: grelha 24, traço 1.5, cantos vivos. Vetoriais (nítidos em qualquer ecrã).
 import type { CSSProperties } from 'react'
 
 type P = { size?: number | string; color?: string; style?: CSSProperties; className?: string }

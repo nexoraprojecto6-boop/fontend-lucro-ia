@@ -1,9 +1,9 @@
-/* NEXORA — tema institucional: preto, linhas finas, marfim e cobalto */
+/* MASTER AI — tema institucional: preto, linhas finas, marfim e cobalto */
 :root {
-  --bg: #000; --bg-elevated: #06070a; --bg-card: #0a0b0e; --bg-card-hi: #111318;
-  --border: #1b1e24; --border-hi: #343945;
-  --white: #f5f6f7; --text: #dfe2e7; --text-dim: #a4abb6; --text-faint: #727a87;
-  --blue: #3563e9; --blue-hi: #7d9cff; --blue-dim: #16255a; --blue-glow: transparent;
+  --bg: #050506; --bg-elevated: #0a0a0c; --bg-card: #0f0f12; --bg-card-hi: #17171b;
+  --border: #25242a; --border-hi: #423d31;
+  --white: #f8f5ee; --text: #e6e2d8; --text-dim: #b0aa9c; --text-faint: #837d70;
+  --blue: #c99a36; --blue-hi: #e6c168; --blue-dim: #3d2f10; --blue-glow: transparent;
   --green: #2fbf84; --red-hi: #ef5b67;
   --glass-bg: #0a0b0e; --glass-bg-hi: #111318; --glass-border: #1b1e24;
   --font-display: 'Archivo', system-ui, sans-serif;
@@ -27,8 +27,8 @@ h1, h2, h3, .logo-text, .cp-title, .glass-sheet-header strong {
 button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color .12s, border-color .12s; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 2px; }
 .btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; border-radius: 2px; font-weight: 600; }
-.btn-primary { background: #f1f2f4; color: #05060a; border: 1px solid #f1f2f4; }
-.btn-primary:hover:not(:disabled) { background: #cfd4dd; border-color: #cfd4dd; }
+.btn-primary { background: #d9ae4c; color: #0b0903; border: 1px solid #d9ae4c; }
+.btn-primary:hover:not(:disabled) { background: #e8c36b; border-color: #e8c36b; }
 .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border-hi); padding-inline: 14px; }
 .btn-ghost:hover:not(:disabled) { background: var(--bg-card-hi); border-color: #555d6c; }
 input, select, textarea { background-color: var(--bg-elevated); border-radius: 2px; }

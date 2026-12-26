@@ -1,5 +1,5 @@
 // ============================================================
-// NEXORA FOREX — Currency Helper
+// MASTER AI — Currency Helper
 // ============================================================
 // Mapeia o código de moeda devolvido pela Deriv (currency, ex:
 // "USD", "EUR", "GBP") para o símbolo a mostrar na UI. Usa-se em

@@ -1,4 +1,4 @@
-// NEXORA — Operar Manual: store de mercado e ordens (alimentado pelo BotsContext)
+// MASTER AI — Operar Manual: store de mercado e ordens (alimentado pelo BotsContext)
 import { useSyncExternalStore } from 'react'
 import type { MarketSymbol, ManualBuyParams } from '../hooks/useNexoraWs'
 

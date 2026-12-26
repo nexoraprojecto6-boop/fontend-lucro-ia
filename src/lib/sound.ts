@@ -1,5 +1,5 @@
 // ============================================================
-// NEXORA — Efeitos sonoros
+// MASTER AI — Efeitos sonoros
 //
 // Som de GANHO = "moeda" (ding metálico estilo moeda de jogo).
 // É sintetizado em código (sem ficheiros .mp3/.wav externos) e

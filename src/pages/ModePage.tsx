@@ -58,7 +58,7 @@ export default function ModePage() {
     <div className="cp-mode-page">
       <div className="cp-mode-in fade-in">
         <div className="cp-mode-hero">
-          <span className="brand-text brand-text--md">NEXORA FOREX</span>
+          <span className="brand-text brand-text--md">MASTER AI</span>
           <h1>{firstName ? `${firstName}, como queres operar?` : 'Como queres operar?'}</h1>
           <p className="cp-muted">Podes mudar de área quando quiseres.</p>
         </div>

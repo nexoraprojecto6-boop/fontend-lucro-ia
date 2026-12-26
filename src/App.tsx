@@ -1,5 +1,5 @@
 // ============================================================
-// NEXORA FOREX — App Root
+// MASTER AI — App Root
 //
 // Providers globais (Auth, Trading, Loader) ficam aqui.
 // BotsProvider NÃO está aqui para as rotas gerais — cada página

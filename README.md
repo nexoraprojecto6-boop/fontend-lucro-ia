@@ -1,6 +1,6 @@
-# NEXORA FOREX — Frontend
+# MASTER AI — Frontend
 
-Frontend React + Vite do projeto Nexora Forex. Liga ao backend
+Frontend React + Vite do projeto Master AI. Liga ao backend
 Express/WebSocket existente em `banckend-nexora.onrender.com`.
 
 ## Stack

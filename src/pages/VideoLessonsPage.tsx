@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { IoChevronBack, IoPlayCircleOutline } from '../components/icons'
 
 // ============================================================
-// SINISTRO X — Vídeo-aulas das estratégias
+// MASTER AI — Vídeo-aulas das estratégias
 //
 // Edita esta lista para adicionar/remover aulas. O "videoId" é a
 // parte do link do YouTube depois de "v=" — por exemplo, no link
@@ -23,7 +23,7 @@ interface Lesson {
 const LESSONS: Lesson[] = [
   {
     id: 'aula-1',
-    title: 'Introdução à NEXORA FOREX by DERIV',
+    title: 'Introdução à MASTER AI by DERIV',
     description: 'Conhece a plataforma e aprende a abrir as tuas primeiras operações na Deriv.',
     videoId: 'PVITi2GBLII',
   },

@@ -1,5 +1,5 @@
 // ============================================================
-// NEXORA FOREX — Estilos "glass" reutilizáveis
+// MASTER AI — Estilos "glass" reutilizáveis
 // ============================================================
 import type { CSSProperties } from 'react'
 export const SUPPORT_WHATSAPP_NUMBER = '244976289984'
